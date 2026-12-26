@@ -415,7 +415,7 @@
           <button class="mode-tab" data-mode="list">📋 总览</button>
         </div>
         <button class="btn" id="btn-shuffle" title="打乱顺序 (R)">🔀 乱序</button>
-        <button class="btn" id="btn-theme" title="深浅色切换 (D)">🌙 深色</button>
+        <button class="btn" id="btn-theme" title="深浅色切换 (T)">🌙 深色</button>
         <button class="btn btn-danger" id="btn-reset" title="清空所有答题与错题记录">↺ 重置</button>
       </div>
     </header>
@@ -1048,7 +1048,7 @@
           <span><kbd>1</kbd> 标错题 / <kbd>3</kbd> 标答对（主观题）</span>
           <span><kbd>←</kbd><kbd>→</kbd> 上/下一题</span>
           <span><kbd>R</kbd> 乱序</span>
-          <span><kbd>D</kbd> 深色模式</span>
+          <span><kbd>T</kbd> 深色模式</span>
         `;
       } else {
         bar.innerHTML = `
@@ -1056,7 +1056,7 @@
           <span><kbd>1</kbd> 没记住 / <kbd>3</kbd> 已记住</span>
           <span><kbd>←</kbd><kbd>→</kbd> 切卡</span>
           <span><kbd>R</kbd> 乱序</span>
-          <span><kbd>D</kbd> 深色模式</span>
+          <span><kbd>T</kbd> 深色模式</span>
         `;
       }
     }
@@ -1138,6 +1138,7 @@
       });
 
       document.addEventListener("keydown", (e) => {
+        if (e.ctrlKey || e.metaKey || e.altKey) return;
         if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "SELECT" || e.target.tagName === "TEXTAREA")) return;
         if (state.mode === "list") return;
         const q = state.queue[state.cursor];
@@ -1152,7 +1153,7 @@
           return;
         }
         if (e.key === "r" || e.key === "R") { document.getElementById("btn-shuffle").click(); return; }
-        if (e.key === "d" || e.key === "D") { document.getElementById("btn-theme").click(); return; }
+        if (e.key === "t" || e.key === "T") { document.getElementById("btn-theme").click(); return; }
 
         if (state.mode === "flash") {
           if (e.code === "Space" || e.code === "Enter") {
